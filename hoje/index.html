@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leitura de hoje · Orvalho</title>
+    <meta
+      name="description"
+      content="Este link abre a leitura do dia no app Orvalho. Ainda não tem o app? Veja onde baixar."
+    />
+    <meta name="theme-color" content="#0D1B1E" />
+    <link rel="canonical" href="https://orvalho.app.br/hoje/" />
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <div class="page">
+      <header class="top">
+        <a class="brand" href="../">
+          <img src="../assets/icon-192.png" alt="" width="40" height="40" />
+          Orvalho
+        </a>
+      </header>
+
+      <!-- Com o app instalado, o Android abre /hoje direto no app (App Links, verificados por
+           /.well-known/assetlinks.json); o iOS fará o mesmo com o apple-app-site-association.
+           Esta página só aparece sem o app, ou quando o link é aberto no navegador. -->
+      <main id="conteudo">
+        <section class="card hero" aria-labelledby="titulo">
+          <p class="label">Leitura de hoje</p>
+          <h1 id="titulo">Sua leitura do dia está no app.</h1>
+          <p class="lead">
+            Este link abre a passagem de hoje no Orvalho. Se o app já está no seu celular, toque no
+            botão abaixo.
+          </p>
+          <div class="stores">
+            <a class="button primary" href="orvalho://hoje">Abrir o Orvalho</a>
+          </div>
+        </section>
+
+        <section aria-labelledby="baixar">
+          <h2 id="baixar">Ainda não tem o app?</h2>
+          <p>
+            O Orvalho entrega uma passagem da Bíblia por dia, e uma oliveira cresce a cada leitura.
+            <a href="../">Conheça o app</a>.
+          </p>
+          <!-- Troque pelos selos oficiais das lojas quando o app for publicado. -->
+          <div class="stores">
+            <span class="button" aria-disabled="true">Em breve na Google Play</span>
+            <span class="button" aria-disabled="true">Em breve na App Store</span>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <nav aria-label="Links do rodapé">
+          <a href="../privacidade/">Privacidade</a>
+          <a href="../termos/">Termos de uso</a>
+          <a href="mailto:contato@orvalho.app.br">contato@orvalho.app.br</a>
+        </nav>
+        <p>© 2026 Orvalho</p>
+      </footer>
+    </div>
+  </body>
+</html>

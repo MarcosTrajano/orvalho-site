@@ -1,0 +1,320 @@
+/*
+ * orvalho.app.br: the visual direction 2 of the app ("santuário"), with the
+ * same tokens as src/ui/theme/tokens.ts. Dark is the highlight; the light
+ * palette follows the system setting.
+ */
+
+@font-face {
+  font-family: 'Lora';
+  src: url('fonts/lora-400.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lora';
+  src: url('fonts/lora-600.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('fonts/jakarta-400.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('fonts/jakarta-600.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark light;
+  --bg: #0d1b1e;
+  --card: #13262a;
+  --line: #21383c;
+  --ink: #e8ede6;
+  --ink2: #9fb0aa;
+  --gold: #d8b46a;
+  --sage: #9cb88a;
+  --sage-text: #b9d1a8;
+  --dew: #8fc8e0;
+  --on-sage: #0d1b1e;
+  --radius-card: 28px;
+  --radius-button: 26px;
+  --radius-chip: 22px;
+  --serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f8f5;
+    --card: #ffffff;
+    --line: #e3e7df;
+    --ink: #1b2a2c;
+    --ink2: #56655f;
+    --gold: #8f6a1c;
+    --sage: #4f6b45;
+    --sage-text: #3f5937;
+    --dew: #4e9ac0;
+    --on-sage: #ffffff;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--sage-text);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--dew);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--card);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.label {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.5rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 2.75rem);
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-top: 2rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.lead {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--ink2);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.hero {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.hero img {
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  margin-bottom: 1rem;
+}
+
+.motto {
+  font-family: var(--serif);
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin: 0.25rem 0 1rem;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.features li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: 0.5rem;
+}
+
+.features li::before {
+  content: '';
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.45rem;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--dew);
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-button);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid var(--sage);
+  color: var(--sage-text);
+}
+
+.button.primary {
+  background: var(--sage);
+  color: var(--on-sage);
+}
+
+.button[aria-disabled='true'] {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.draft {
+  border: 1.5px dashed var(--gold);
+  border-radius: var(--radius-chip);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0 2rem;
+  color: var(--ink);
+}
+
+.draft strong {
+  color: var(--gold);
+}
+
+.legal p,
+.legal li {
+  color: var(--ink);
+}
+
+.legal ul {
+  padding-left: 1.25rem;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--ink2);
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+}

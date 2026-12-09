@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["APPLE_TEAM_ID.br.app.orvalho"],
+        "components": [
+          { "/": "/hoje", "comment": "Leitura de hoje" },
+          { "/": "/hoje/", "comment": "Leitura de hoje (com barra)" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.app.orvalho",
+      "sha256_cert_fingerprints": [
+        "1A:7A:EC:AC:76:C7:AC:2D:11:BA:10:FB:E9:CA:C7:0E:93:DF:07:C1:3A:AC:F7:3D:26:C3:85:03:D0:B5:C3:F6"
+      ]
+    }
+  }
+]

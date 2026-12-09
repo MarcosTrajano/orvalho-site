@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Orvalho: ícone provisório (gota de orvalho sobre folha de oliveira)</title>
+  <!--
+    Arte PROVISÓRIA, até a arte final. Regras do arquivo (assets/brand/README.md):
+    - viewBox quadrado; <g id="background"> (fundo, de borda a borda) e <g id="foreground"> (a marca);
+    - opcional: <g id="monochrome">, silhueta para os ícones de uma cor só (sem ela, usa a do foreground);
+    - a marca cabe num círculo de 900 de diâmetro no centro (zona segura do ícone adaptativo do Android).
+  -->
+  <defs>
+    <linearGradient id="bg-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16303A" />
+      <stop offset="1" stop-color="#0D1B1E" />
+    </linearGradient>
+    <radialGradient id="bg-glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#21383C" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#21383C" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="leaf-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B9D1A8" />
+      <stop offset="1" stop-color="#7E9C6D" />
+    </linearGradient>
+    <linearGradient id="drop-gradient" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#CBE9F4" />
+      <stop offset="1" stop-color="#6FB3D2" />
+    </linearGradient>
+    <path id="drop-shape" d="M 452 300 C 478 350 544 410 544 490 A 92 92 0 1 1 360 490 C 360 410 426 350 452 300 Z" />
+    <!-- The leaf loses the midrib and a ring around the drop: both read in the one-color icons. -->
+    <mask id="leaf-cut" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1424" height="1424">
+      <rect x="-200" y="-200" width="1424" height="1424" fill="#fff" />
+      <path d="M -245 4 Q 0 -8 245 0" transform="translate(540 600) rotate(-35)" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" />
+      <use xlink:href="#drop-shape" fill="#000" stroke="#000" stroke-width="40" stroke-linejoin="round" />
+    </mask>
+  </defs>
+
+  <g id="background">
+    <rect width="1024" height="1024" fill="url(#bg-gradient)" />
+    <rect width="1024" height="1024" fill="url(#bg-glow)" />
+  </g>
+
+  <g id="foreground">
+    <g transform="translate(-15 -47)">
+      <path d="M 302 766 L 266 812" stroke="#7E9C6D" stroke-width="18" stroke-linecap="round" fill="none" />
+      <g mask="url(#leaf-cut)">
+        <path d="M -290 0 C -220 -53 -40 -83 120 -66 C 200 -56 262 -26 300 0 C 262 26 200 56 120 66 C -40 83 -220 53 -290 0 Z" transform="translate(540 600) rotate(-35)" fill="url(#leaf-gradient)" />
+      </g>
+      <use xlink:href="#drop-shape" fill="url(#drop-gradient)" />
+      <ellipse cx="420" cy="452" rx="19" ry="36" transform="rotate(24 420 452)" fill="#FFFFFF" fill-opacity="0.75" />
+    </g>
+  </g>
+</svg>
