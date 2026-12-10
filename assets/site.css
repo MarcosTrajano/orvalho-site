@@ -296,6 +296,38 @@ h3 {
   padding-left: 1.25rem;
 }
 
+/* The tables of the privacy policy scroll sideways on a phone instead of squeezing. */
+.legal .table {
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-chip);
+}
+
+.legal table {
+  border-collapse: collapse;
+  min-width: 36rem;
+  font-size: 0.95rem;
+}
+
+.legal th,
+.legal td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal th {
+  font-weight: 600;
+  color: var(--gold);
+  background: var(--card);
+}
+
+.legal tbody tr:last-child td {
+  border-bottom: none;
+}
+
 footer {
   border-top: 1px solid var(--line);
   margin-top: 3rem;
