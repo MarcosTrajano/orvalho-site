@@ -44,15 +44,15 @@
 <thead><tr><th scope="col">Dado</th><th scope="col">Para que serve</th><th scope="col">Fornecedor</th><th scope="col">Base legal (LGPD)</th></tr></thead>
 <tbody>
 <tr><td>Eventos de uso: passos do onboarding, plano escolhido, leitura aberta e concluída (com o número do dia e a ofensiva), uso do widget, visualização do paywall e compra</td><td>Entender se o app ajuda as pessoas a manter o hábito e melhorar o produto</td><td>PostHog</td><td><strong>Consentimento</strong>, pedido no app e desligado por padrão; pode ser retirado a qualquer momento</td></tr>
-<tr><td>Identificador de instalação aleatório, versão do app, modelo e sistema do aparelho, idioma e fuso horário</td><td>Agrupar os eventos de uma mesma instalação, sem saber quem você é</td><td>PostHog</td><td>Consentimento (o mesmo acima)</td></tr>
+<tr><td>Identificador de instalação aleatório, versão do app e versão do sistema do aparelho</td><td>Agrupar os eventos de uma mesma instalação, sem saber quem você é</td><td>PostHog</td><td>Consentimento (o mesmo acima)</td></tr>
 <tr><td>Relatórios de falha: onde o erro aconteceu no código, versão do app, modelo e sistema do aparelho</td><td>Corrigir falhas</td><td>Sentry</td><td>Consentimento (o mesmo acima)</td></tr>
-<tr><td>Identificador anônimo de cliente e informações da assinatura (plano, status, datas)</td><td>Liberar e confirmar o acesso premium</td><td>RevenueCat</td><td>Execução do contrato</td></tr>
+<tr><td>Identificador anônimo de cliente, informações da assinatura (plano, status, datas) e o país, deduzido do endereço IP</td><td>Liberar e confirmar o acesso premium</td><td>RevenueCat</td><td>Execução do contrato</td></tr>
 <tr><td>Dados de pagamento</td><td>Processar a cobrança</td><td>Google Play ou App Store</td><td>Tratados diretamente pela loja; <strong>nós não recebemos os dados do seu cartão</strong></td></tr>
 </tbody>
 </table>
 </div>
 <p>Sem o seu consentimento, o app não envia eventos de uso nem relatórios de falha: só o necessário para a assinatura funcionar, se você assinar.</p>
-<p><strong>O que não fazemos:</strong> não pedimos nome, e-mail ou telefone; não perguntamos sua religião ou denominação; não usamos localização; não gravamos a tela; não mostramos anúncios; não vendemos dados; não rastreamos você em outros apps ou sites. O endereço IP não é armazenado pelos nossos fornecedores de métricas e de erros.</p>
+<p><strong>O que não fazemos:</strong> não pedimos nome, e-mail ou telefone; não perguntamos sua religião ou denominação; não usamos sua localização (só o RevenueCat registra o país, deduzido do endereço IP, para gerenciar a assinatura); não gravamos a tela; não mostramos anúncios; não vendemos dados; não rastreamos você em outros apps ou sites. O endereço IP não é armazenado pelos nossos fornecedores de métricas e de erros.</p>
 <h2>4. Com quem compartilhamos</h2>
 <p>Só com os fornecedores necessários para o app funcionar, que tratam os dados em nosso nome e segundo nossas instruções:</p>
 <ul>
@@ -85,7 +85,7 @@
 <h2>8. Crianças e adolescentes</h2>
 <p>O Orvalho é destinado a pessoas a partir de 13 anos e não é direcionado a crianças. Não coletamos intencionalmente dados que identifiquem crianças. Pais e responsáveis podem acompanhar o uso e pedir a exclusão de dados pelo e-mail acima.</p>
 <h2>9. Segurança</h2>
-<p>Os dados trafegam com criptografia (HTTPS). Coletamos o mínimo necessário, sem nome, e-mail ou localização, o que reduz o impacto de qualquer incidente. Se um incidente puder trazer risco relevante, comunicaremos a ANPD e os afetados, como a lei exige.</p>
+<p>Os dados trafegam com criptografia (HTTPS). Coletamos o mínimo necessário, sem nome, e-mail ou localização precisa, o que reduz o impacto de qualquer incidente. Se um incidente puder trazer risco relevante, comunicaremos a ANPD e os afetados, como a lei exige.</p>
 <h2>10. Alterações nesta política</h2>
 <p>Podemos atualizar esta política. A data no topo indica a versão atual; mudanças importantes serão avisadas no app.</p>
 <h2>11. Contato</h2>
