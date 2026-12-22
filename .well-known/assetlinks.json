@@ -5,6 +5,9 @@
       "namespace": "android_app",
       "package_name": "br.app.orvalho",
       "sha256_cert_fingerprints": [
+        "DD:20:DE:29:01:19:E4:B6:13:FE:EF:18:F5:16:C0:0C:92:1A:73:00:E7:91:FC:EE:9A:5A:6D:9D:7B:A0:70:E2",
+        "CD:B6:13:E2:5C:75:31:6D:C7:0A:2A:21:FE:A9:D7:F1:A4:64:2F:CE:BA:82:68:B0:A3:EB:4C:D2:0D:DE:DE:34",
+        "56:4C:66:2D:CE:23:A3:53:ED:90:0C:55:B7:7C:62:D5:A0:FB:6C:B7:CD:65:55:18:C7:7D:27:F5:79:D1:E1:81",
         "1A:7A:EC:AC:76:C7:AC:2D:11:BA:10:FB:E9:CA:C7:0E:93:DF:07:C1:3A:AC:F7:3D:26:C3:85:03:D0:B5:C3:F6"
       ]
     }

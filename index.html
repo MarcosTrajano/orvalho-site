@@ -3,97 +3,366 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orvalho: uma leitura bíblica por dia</title>
+    <title>Orvalho: uma passagem bíblica por dia</title>
     <meta
       name="description"
-      content="O Orvalho entrega uma única passagem da Bíblia por dia. Leia hoje, ore, volte amanhã. Uma oliveira cresce a cada leitura, na tela inicial do celular."
+      content="Uma passagem bíblica por dia e uma oliveira que cresce a cada leitura."
     />
-    <meta name="theme-color" content="#0D1B1E" />
+    <meta name="theme-color" content="#1F2C5A" />
     <link rel="canonical" href="https://orvalho.app.br/" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Orvalho" />
+    <meta property="og:title" content="Orvalho: uma passagem bíblica por dia" />
+    <meta
+      property="og:description"
+      content="Uma passagem bíblica por dia e uma oliveira que cresce a cada leitura."
+    />
+    <meta property="og:url" content="https://orvalho.app.br/" />
+    <meta property="og:image" content="https://orvalho.app.br/assets/og-image.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta
+      property="og:image:alt"
+      content="Orvalho: cada leitura faz a sua oliveira crescer. Cinco oliveiras, do broto à árvore com azeitonas, num céu de amanhecer."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="assets/site.css" />
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-    <div class="page">
-      <header class="top">
-        <a class="brand" href="./">
-          <img src="assets/icon-192.png" alt="" width="40" height="40" />
-          Orvalho
-        </a>
-      </header>
 
-      <main id="conteudo">
-        <section class="card hero" aria-labelledby="titulo">
-          <img
-            src="assets/icon-192.png"
-            alt="Ícone do Orvalho: uma gota de orvalho sobre uma folha de oliveira"
-            width="112"
-            height="112"
-          />
-          <p class="label">Leitura bíblica diária</p>
-          <h1 id="titulo">Uma passagem por dia.</h1>
-          <p class="motto">Leia hoje, ore, volte amanhã.</p>
-          <p class="lead">
-            O Orvalho entrega uma única leitura da Bíblia por dia, curta e no seu ritmo. Uma muda de
-            oliveira cresce a cada leitura e fica na tela inicial do celular, lembrando você de
-            voltar.
-          </p>
-          <!-- Botões das lojas: troque pelos selos oficiais da Google Play e da App Store
-               (com os links do app) quando ele estiver publicado. -->
-          <div class="stores" id="lojas">
-            <span class="button" aria-disabled="true">Em breve na Google Play</span>
-            <span class="button" aria-disabled="true">Em breve na App Store</span>
+    <!-- The drop of the lists, drawn once. -->
+    <svg class="visually-hidden" aria-hidden="true" focusable="false">
+      <symbol id="gota" viewBox="0 0 24 26">
+        <path d="M12 2C12 2 4 11 4 16C4 20.4 7.6 23 12 23C16.4 23 20 20.4 20 16C20 11 12 2 12 2Z" />
+      </symbol>
+    </svg>
+
+    <header class="dawn hero">
+      <div class="container">
+        <div class="site-header">
+          <a class="brand" href="./">
+            <img src="assets/icon.svg" alt="" width="36" height="36" />
+            Orvalho
+          </a>
+          <nav class="site-nav" aria-label="Seções">
+            <ul>
+              <li><a href="#como-funciona">Como funciona</a></li>
+              <li><a href="#oliveira">A oliveira</a></li>
+              <li><a href="#planos">Planos</a></li>
+              <li><a href="privacidade/">Privacidade</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="hero__body">
+          <div class="hero__text">
+            <h1>Uma passagem por dia. Uma oliveira que cresce.</h1>
+            <p class="hero__lead">
+              O Orvalho mostra só a leitura de hoje, numa tela calma, feita para ler com atenção e
+              depois orar. Cada leitura faz a sua oliveira crescer na tela inicial.
+            </p>
+            <div class="hero__actions">
+              <!-- Os links ficam em scripts/lib/site-links.ts (npm run site:links). -->
+              <a class="button button--light" data-link="play" aria-disabled="true"
+                >Em breve na Google Play</a
+              >
+              <a class="button button--glass" href="#testar">Quero testar antes</a>
+            </div>
+            <p class="hero__note">Para Android. Versão para iPhone em breve.</p>
           </div>
-        </section>
 
-        <section aria-labelledby="como">
-          <h2 id="como">Como funciona</h2>
-          <ul class="features">
+          <figure class="hero__art">
+            <div class="phone">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/hoje-escuro-272.webp 272w, assets/hoje-escuro-544.webp 544w"
+                  sizes="(min-width: 1024px) 272px, 206px"
+                />
+                <img
+                  src="assets/hoje-escuro-544.png"
+                  width="544"
+                  height="1209"
+                  alt="A tela Hoje do Orvalho no tema escuro: o Salmo 23, dia 7 de 30, com a oliveira no alto e o botão Concluir leitura."
+                />
+              </picture>
+            </div>
+            <div
+              class="widget"
+              role="img"
+              aria-label="O widget do Orvalho na tela inicial: lido hoje, Salmo 63; amanhã, Provérbios 15.1–17; 21 dias seguidos."
+            >
+              <p class="widget__status" aria-hidden="true">
+                <svg viewBox="0 0 24 26"><use href="#gota" /></svg>Lido hoje
+              </p>
+              <p class="widget__title" aria-hidden="true">Salmo&nbsp;63</p>
+              <p class="widget__next" aria-hidden="true">Amanhã: Provérbios&nbsp;15.1–17</p>
+              <div class="widget__progress" aria-hidden="true"><span></span></div>
+              <p class="widget__streak" aria-hidden="true">21 dias seguidos</p>
+              <img
+                class="widget__tree"
+                src="assets/oliveira/adulta.svg"
+                alt=""
+                width="72"
+                height="130"
+              />
+            </div>
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="section" id="como-funciona" aria-labelledby="como-titulo">
+        <div class="container">
+          <p class="eyebrow">Como funciona</p>
+          <h2 class="section-title" id="como-titulo">Leia hoje, ore, volte amanhã.</h2>
+          <ol class="how">
             <li>
-              <div>
-                <strong>Uma leitura por dia.</strong> Sem leituras acumuladas: se um dia ficar para
-                trás, você retoma de onde parou.
-              </div>
+              <span class="how__number" aria-hidden="true">1</span>
+              <h3>Leia</h3>
+              <p>Só a passagem de hoje, numa tela calma, sem feed e sem lista de atrasados.</p>
             </li>
             <li>
-              <div>
-                <strong>A oliveira cresce com você.</strong> Cada leitura concluída rega a muda. Nos
-                dias sem leitura ela murcha um pouco, mas nunca morre.
-              </div>
+              <span class="how__number" aria-hidden="true">2</span>
+              <h3>Ore</h3>
+              <p>Cada leitura termina com uma pergunta para levar à oração.</p>
             </li>
             <li>
-              <div>
-                <strong>Na tela inicial.</strong> O widget mostra a oliveira e a leitura do dia, e
-                um toque abre o texto.
+              <span class="how__number" aria-hidden="true">3</span>
+              <h3>Volte amanhã</h3>
+              <p>A próxima leitura chega à meia-noite. Perdeu um dia? É só continuar.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="oliveira" aria-labelledby="oliveira-titulo">
+        <div class="container">
+          <div class="olive">
+            <div class="olive__text">
+              <p class="eyebrow">A oliveira</p>
+              <h2 class="section-title" id="oliveira-titulo">Sua oliveira na tela inicial.</h2>
+              <p class="section-intro">
+                Adicione o widget e acompanhe uma pequena oliveira. Ela recebe o orvalho nos dias em
+                que você lê e fica com sede quando a leitura fica para depois. E nunca morre: sempre
+                dá para voltar.
+              </p>
+            </div>
+            <div class="olive__art">
+              <div
+                class="widget"
+                role="img"
+                aria-label="Exemplo do widget: lido hoje, Salmo 63; amanhã, Provérbios 15.1–17; 21 dias seguidos, com a oliveira adulta."
+              >
+                <p class="widget__status" aria-hidden="true">
+                  <svg viewBox="0 0 24 26"><use href="#gota" /></svg>Lido hoje
+                </p>
+                <p class="widget__title" aria-hidden="true">Salmo&nbsp;63</p>
+                <p class="widget__next" aria-hidden="true">Amanhã: Provérbios&nbsp;15.1–17</p>
+                <div class="widget__progress" aria-hidden="true"><span></span></div>
+                <p class="widget__streak" aria-hidden="true">21 dias seguidos</p>
+                <img
+                  class="widget__tree"
+                  src="assets/oliveira/adulta.svg"
+                  alt=""
+                  width="72"
+                  height="130"
+                />
               </div>
+            </div>
+          </div>
+
+          <div class="growth">
+            <h3>Cada leitura faz a planta crescer</h3>
+            <ol>
+              <li>
+                <img
+                  src="assets/oliveira/broto.svg"
+                  alt=""
+                  width="80"
+                  height="84"
+                  style="--h: 44px"
+                />
+                Broto
+              </li>
+              <li>
+                <img
+                  src="assets/oliveira/muda.svg"
+                  alt=""
+                  width="76"
+                  height="98"
+                  style="--h: 62px"
+                />
+                Muda
+              </li>
+              <li>
+                <img
+                  src="assets/oliveira/jovem.svg"
+                  alt=""
+                  width="76"
+                  height="110"
+                  style="--h: 80px"
+                />
+                Jovem
+              </li>
+              <li>
+                <img
+                  src="assets/oliveira/adulta.svg"
+                  alt=""
+                  width="72"
+                  height="130"
+                  style="--h: 102px"
+                />
+                Adulta
+              </li>
+              <li>
+                <img
+                  src="assets/oliveira/azeitonas.svg"
+                  alt=""
+                  width="80"
+                  height="136"
+                  style="--h: 124px"
+                />
+                Com azeitonas
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="planos" aria-labelledby="planos-titulo">
+        <div class="container">
+          <div class="center">
+            <p class="eyebrow">Planos</p>
+            <h2 class="section-title" id="planos-titulo">De 30 dias a um ano, no seu ritmo.</h2>
+          </div>
+          <div class="plans">
+            <article class="plan" aria-labelledby="plano-gratis">
+              <h3 id="plano-gratis">Grátis</h3>
+              <p class="plan__price">Um plano de 30 dias: Salmos e Provérbios</p>
+              <ul>
+                <li>
+                  <svg class="drop" aria-hidden="true"><use href="#gota" /></svg>30 leituras, uma
+                  por dia
+                </li>
+                <li>
+                  <svg class="drop" aria-hidden="true"><use href="#gota" /></svg>Gratuito de
+                  verdade: não é teste e não expira
+                </li>
+                <li>
+                  <svg class="drop" aria-hidden="true"><use href="#gota" /></svg>As duas traduções,
+                  o widget e o lembrete
+                </li>
+              </ul>
+            </article>
+            <article class="plan plan--premium" aria-labelledby="plano-premium">
+              <h3 id="plano-premium">Premium</h3>
+              <p class="plan__price">R$ 14,90 por mês ou R$ 89,90 por ano</p>
+              <ul>
+                <li>
+                  <svg class="drop" aria-hidden="true"><use href="#gota" /></svg>Planos mais longos:
+                  Novo Testamento em 90 dias
+                </li>
+                <li>
+                  <svg class="drop" aria-hidden="true"><use href="#gota" /></svg>Leitura Cronológica
+                  em 1 ano
+                </li>
+                <li>
+                  <svg class="drop" aria-hidden="true"><use href="#gota" /></svg>Novos planos ao
+                  longo do ano
+                </li>
+                <li>
+                  <svg class="drop" aria-hidden="true"><use href="#gota" /></svg>7 dias grátis no
+                  plano anual
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" aria-label="O que o Orvalho promete">
+        <div class="container">
+          <ul class="promises">
+            <li>
+              <svg aria-hidden="true"><use href="#gota" /></svg>
+              <h3>Sem cadastro</h3>
+              <p>Seu progresso fica no seu aparelho.</p>
             </li>
             <li>
-              <div>
-                <strong>Planos para cada ritmo.</strong> 30 dias em Salmos e Provérbios, grátis.
-                Novo Testamento em 90 dias e Leitura Cronológica em um ano no Premium.
-              </div>
+              <svg aria-hidden="true"><use href="#gota" /></svg>
+              <h3>Sem anúncios</h3>
+              <p>Nada entre você e a leitura.</p>
             </li>
             <li>
-              <div>
-                <strong>Sem conta e sem internet.</strong> O texto bíblico vai dentro do app, e o
-                seu progresso fica no seu aparelho.
-              </div>
+              <svg aria-hidden="true"><use href="#gota" /></svg>
+              <h3>Funciona sem internet</h3>
+              <p>Leia em qualquer lugar.</p>
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="#gota" /></svg>
+              <h3>Duas traduções abertas</h3>
+              <p>Bíblia Livre e Nova Bíblia Viva Aberta.</p>
             </li>
           </ul>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      <footer>
-        <nav aria-label="Links do rodapé">
-          <a href="privacidade/">Privacidade</a>
-          <a href="termos/">Termos de uso</a>
-          <a href="mailto:contato@orvalho.app.br">contato@orvalho.app.br</a>
-        </nav>
-        <p>© 2026 Orvalho</p>
-      </footer>
-    </div>
+      <section class="dawn invite" id="testar" aria-labelledby="testar-titulo">
+        <div class="container">
+          <img class="invite__icon" src="assets/icon.svg" alt="" width="64" height="64" />
+          <h2 id="testar-titulo">Seja um dos primeiros a usar.</h2>
+          <p class="invite__text">
+            O Orvalho está em teste fechado na Google Play. Entre no grupo de testadores, aceite o
+            convite do teste e instale pela Google Play no seu Android. São dois passos, e você nos
+            ajuda a chegar ao lançamento.
+          </p>
+          <ol class="invite__steps">
+            <li>
+              <p class="invite__step"><b>1</b>Entre no grupo de testadores, no Google Grupos.</p>
+              <a class="button button--light" data-link="grupo" aria-disabled="true"
+                >Entrar no grupo de testadores</a
+              >
+            </li>
+            <li>
+              <p class="invite__step">
+                <b>2</b>Aceite o convite do teste e instale o Orvalho pela Google Play.
+              </p>
+              <a class="button button--light" data-link="teste" aria-disabled="true"
+                >Aceitar o convite do teste</a
+              >
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__top">
+          <a class="brand" href="./">
+            <img src="assets/icon.svg" alt="" width="32" height="32" />
+            Orvalho
+          </a>
+          <ul aria-label="Links do rodapé">
+            <li><a href="privacidade/">Privacidade</a></li>
+            <li><a href="termos/">Termos</a></li>
+            <li><a href="mailto:contato@orvalho.app.br">contato@orvalho.app.br</a></li>
+            <li>@orvalhoapp</li>
+          </ul>
+        </div>
+        <p class="site-footer__credits">
+          Textos bíblicos: Bíblia Livre (BLIVRE), licença Creative Commons Atribuição 3.0 Brasil;
+          Biblica® Open Nova Bíblia Viva (ONBV), Biblica, Inc., licença Creative Commons
+          Atribuição-CompartilhaIgual 4.0.
+        </p>
+      </div>
+    </footer>
   </body>
 </html>

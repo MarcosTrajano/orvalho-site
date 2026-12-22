@@ -8,7 +8,7 @@
       name="description"
       content="Este link abre a leitura do dia no app Orvalho. Ainda não tem o app? Veja onde baixar."
     />
-    <meta name="theme-color" content="#0D1B1E" />
+    <meta name="theme-color" content="#F7F4EE" />
     <link rel="canonical" href="https://orvalho.app.br/hoje/" />
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png" />
@@ -17,52 +17,73 @@
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-    <div class="page">
-      <header class="top">
+    <!-- Cabeçalho e rodapé: os mesmos de scripts/lib/site-layout.ts (um teste confere). -->
+    <header class="site-bar">
+      <div class="container site-header site-header--light">
         <a class="brand" href="../">
-          <img src="../assets/icon-192.png" alt="" width="40" height="40" />
+          <img src="../assets/icon.svg" alt="" width="36" height="36" />
           Orvalho
         </a>
-      </header>
-
-      <!-- Com o app instalado, o Android abre /hoje direto no app (App Links, verificados por
-           /.well-known/assetlinks.json); o iOS fará o mesmo com o apple-app-site-association.
-           Esta página só aparece sem o app, ou quando o link é aberto no navegador. -->
-      <main id="conteudo">
-        <section class="card hero" aria-labelledby="titulo">
-          <p class="label">Leitura de hoje</p>
-          <h1 id="titulo">Sua leitura do dia está no app.</h1>
-          <p class="lead">
-            Este link abre a passagem de hoje no Orvalho. Se o app já está no seu celular, toque no
-            botão abaixo.
-          </p>
-          <div class="stores">
-            <a class="button primary" href="orvalho://hoje">Abrir o Orvalho</a>
-          </div>
-        </section>
-
-        <section aria-labelledby="baixar">
-          <h2 id="baixar">Ainda não tem o app?</h2>
-          <p>
-            O Orvalho entrega uma passagem da Bíblia por dia, e uma oliveira cresce a cada leitura.
-            <a href="../">Conheça o app</a>.
-          </p>
-          <!-- Troque pelos selos oficiais das lojas quando o app for publicado. -->
-          <div class="stores">
-            <span class="button" aria-disabled="true">Em breve na Google Play</span>
-            <span class="button" aria-disabled="true">Em breve na App Store</span>
-          </div>
-        </section>
-      </main>
-
-      <footer>
-        <nav aria-label="Links do rodapé">
-          <a href="../privacidade/">Privacidade</a>
-          <a href="../termos/">Termos de uso</a>
-          <a href="mailto:contato@orvalho.app.br">contato@orvalho.app.br</a>
+        <nav class="site-nav" aria-label="Seções">
+          <ul>
+            <li><a href="../#como-funciona">Como funciona</a></li>
+            <li><a href="../#oliveira">A oliveira</a></li>
+            <li><a href="../#planos">Planos</a></li>
+            <li><a href="../privacidade/">Privacidade</a></li>
+          </ul>
         </nav>
-        <p>© 2026 Orvalho</p>
-      </footer>
-    </div>
+      </div>
+    </header>
+
+    <!-- Com o app instalado, o Android abre /hoje direto no app (App Links, verificados por
+         /.well-known/assetlinks.json); o iOS fará o mesmo com o apple-app-site-association.
+         Esta página só aparece sem o app, ou quando o link é aberto no navegador. -->
+    <main id="conteudo" class="page">
+      <p class="eyebrow">Leitura de hoje</p>
+      <h1>Sua leitura do dia está no app.</h1>
+      <p class="lead">
+        Este link abre a passagem de hoje no Orvalho. Se o app já está no seu celular, toque no
+        botão abaixo.
+      </p>
+      <div class="actions">
+        <a class="button button--ink" href="orvalho://hoje">Abrir o Orvalho</a>
+      </div>
+
+      <h2>Ainda não tem o app?</h2>
+      <p>
+        O Orvalho entrega uma passagem da Bíblia por dia, e uma oliveira cresce a cada leitura.
+        <a href="../">Conheça o app</a>.
+      </p>
+      <div class="actions">
+        <!-- O link fica em scripts/lib/site-links.ts (npm run site:links). -->
+        <a class="button button--outline" data-link="play" aria-disabled="true"
+          >Em breve na Google Play</a
+        >
+        <a class="button button--outline" href="../#testar">Quero testar antes</a>
+      </div>
+      <p class="muted">Para Android. Versão para iPhone em breve.</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__top">
+          <a class="brand" href="../">
+            <img src="../assets/icon.svg" alt="" width="32" height="32" />
+            Orvalho
+          </a>
+          <ul aria-label="Links do rodapé">
+            <li><a href="../privacidade/">Privacidade</a></li>
+            <li><a href="../termos/">Termos</a></li>
+            <li><a href="mailto:contato@orvalho.app.br">contato@orvalho.app.br</a></li>
+            <li>@orvalhoapp</li>
+          </ul>
+        </div>
+        <p class="site-footer__credits">
+          Textos bíblicos: Bíblia Livre (BLIVRE), licença Creative Commons Atribuição 3.0 Brasil;
+          Biblica® Open Nova Bíblia Viva (ONBV), Biblica, Inc., licença Creative Commons
+          Atribuição-CompartilhaIgual 4.0.
+        </p>
+      </div>
+    </footer>
   </body>
 </html>
