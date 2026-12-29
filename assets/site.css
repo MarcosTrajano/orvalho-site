@@ -311,6 +311,19 @@ a.button:hover {
   color: var(--on-dawn-4);
 }
 
+.hero__note a {
+  color: var(--on-dawn-2);
+  white-space: nowrap;
+}
+
+.hero__note a:hover {
+  color: #fff;
+}
+
+.hero__note--alt {
+  margin-top: 4px;
+}
+
 /* The phone with the real screenshot, and the widget in front of it. */
 .hero__art {
   position: relative;
