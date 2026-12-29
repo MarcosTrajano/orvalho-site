@@ -657,29 +657,52 @@ a.button:hover {
   text-align: center;
 }
 
+/*
+ * Two rows: the plants stand on one baseline (the bottom of the pots) and the
+ * labels hang from one line below, so a label in two lines never moves its
+ * plant. Each li spans both rows through subgrid.
+ *
+ * The heights grow from the sprout to the tree with olives (--h, out of 124)
+ * and follow the width of a column (the ol is the container, 100cqi its
+ * width): the tallest plant is 1.6 columns high, which makes it 0.94 of a
+ * column wide, so none ever goes past its column, until --growth-max.
+ */
 .growth ol {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 8px;
+  --growth-gap: 6px;
+  --growth-column: calc((100cqi - 4 * var(--growth-gap)) / 5);
+  --growth-max: 124px;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: var(--growth-gap);
+  row-gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .growth li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  min-width: 0;
   font-size: 11px;
+  line-height: 1.35;
   color: var(--ink-2);
   text-align: center;
 }
 
 .growth img {
+  align-self: end;
   width: auto;
-  height: var(--h);
+  max-width: none;
+  height: calc(var(--h) / 124 * min(var(--growth-max), 1.6 * var(--growth-column)));
+}
+
+.growth li span {
+  align-self: start;
 }
 
 @media (min-width: 720px) {
@@ -693,12 +716,13 @@ a.button:hover {
     margin-bottom: 30px;
   }
 
-  .growth li {
-    font-size: 14px;
+  .growth ol {
+    --growth-gap: 8px;
+    --growth-max: 198px;
   }
 
-  .growth img {
-    height: calc(var(--h) * 1.6);
+  .growth li {
+    font-size: 14px;
   }
 }
 
