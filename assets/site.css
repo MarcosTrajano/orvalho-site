@@ -1041,6 +1041,19 @@ a.button:hover {
   color: var(--ink-2);
 }
 
+/* "Para Android." and the iPhone waiting list on /hoje, as in the hero of the home page. */
+.app-note {
+  margin-bottom: 0;
+}
+
+.app-note a {
+  white-space: nowrap;
+}
+
+.app-note--alt {
+  margin-top: 4px;
+}
+
 .page .actions {
   display: flex;
   flex-wrap: wrap;
